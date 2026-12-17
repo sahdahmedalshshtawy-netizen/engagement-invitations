@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadia & Ali | Engagement Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#f7f1e9;color:#514238;
+ font-family:'Cormorant Garamond',serif;text-align:center;
+}
+section{padding:65px 18px}
+.cover{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(#33271f77,#33271f77),url('couple.jpg') center/cover;
+ color:#fff;padding:25px;
+}
+.cover-card{
+ border:1px solid #e6d4b1;padding:55px 25px;max-width:500px;width:100%;
+ background:#33271f55;backdrop-filter:blur(3px);
+}
+.small{letter-spacing:5px;text-transform:uppercase;font-size:13px}
+h1,h2,p{margin-top:10px}
+.cover h1{font-family:'Great Vibes',cursive;font-size:65px;font-weight:400}
+.script{font-family:'Great Vibes',cursive;color:#a88958;font-size:54px}
+button,.btn{
+ border:1px solid #a88958;background:#a88958;color:white;
+ padding:13px 27px;letter-spacing:2px;cursor:pointer;
+ font-family:inherit;font-size:16px;text-decoration:none;display:inline-block;
+ margin:8px;transition:.3s
+}
+button:hover,.btn:hover{background:#72583c}
+#main{display:none}
+.music{position:fixed;right:15px;top:15px;z-index:10}
+.music button{border-radius:50%;width:48px;height:48px;padding:0}
+.names{padding:90px 15px 50px}
+.names h1{font-family:'Great Vibes',cursive;font-size:75px;color:#a88958;font-weight:400}
+.amp{font-size:35px;color:#8e7557}
+.divider{width:90px;height:1px;background:#b99b6d;margin:25px auto}
+.subtitle{letter-spacing:4px;font-size:13px}
+
+/* الصورة الدائرية وإطار الورود */
+.photo-frame{
+ position:relative;
+ width:310px;
+ height:310px;
+ max-width:90vw;
+ margin:35px auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.couple-photo{
+ width:260px;
+ height:260px;
+ max-width:75vw;
+ max-height:75vw;
+ border-radius:50%;
+ object-fit:cover;
+ border:7px solid #fff;
+ outline:2px solid #b99b6d;
+ box-shadow:0 8px 30px #0002;
+ display:block;
+}
+.photo-frame::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ border:2px solid #c5a477;
+ border-radius:50%;
+ pointer-events:none;
+}
+.flower{
+ position:absolute;
+ font-size:35px;
+ z-index:2;
+}
+.flower.one{top:0;left:25px}
+.flower.two{top:15px;right:15px}
+.flower.three{bottom:5px;left:15px}
+.flower.four{bottom:0;right:25px}
+
+.info{background:#eee5d8}
+.info h2,.venue h2,.schedule h2,.guestbook h2{
+ font-weight:500;letter-spacing:4px;color:#92734b;font-size:27px
+}
+.time{font-size:55px;color:#a88958;margin:15px}
+.date{font-size:25px;letter-spacing:2px}
+.countdown{
+ display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px auto
+}
+.countdown div{background:#fff;padding:15px;min-width:75px}
+.countdown strong{display:block;font-size:30px;color:#a88958}
+.countdown span{font-size:12px;letter-spacing:2px}
+.calendar{max-width:350px;margin:25px auto;background:#fff;padding:20px}
+.month{font-size:23px;color:#a88958;margin-bottom:15px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.days span{padding:8px 0}
+.days .week{font-size:12px;color:#a88958}
+.days .marked{background:#a88958;color:white;border-radius:50%}
+.venue{background:#f7f1e9}
+.venue-name{font-size:27px;color:#8c704d}
+.map{width:100%;max-width:650px;height:300px;border:0;margin-top:20px}
+.schedule{background:#eee5d8}
+.event{max-width:400px;margin:20px auto;padding:15px;border-bottom:1px solid #cbb99d}
+.event strong{font-size:27px;color:#a88958;display:block}
+.guestbook{background:#f7f1e9}
+.guestbook input{
+ width:min(90%,350px);padding:14px;border:1px solid #cbb99d;
+ background:white;font-family:inherit;font-size:17px
+}
+.wish{max-width:450px;margin:15px auto;background:white;padding:15px}
+footer{padding:25px;color:#9b8871;font-size:14px}
+@media(max-width:500px){
+ .cover h1{font-size:53px}
+ .names h1{font-size:62px}
+ .script{font-size:45px}
+ section{padding:55px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" src="song.mp3" loop></audio>
+
+<!-- الغلاف -->
+<div class="cover" id="cover">
+ <div class="cover-card">
+  <div class="small">January 9, 2027</div>
+  <h1>Nadia & Ali</h1>
+  <div class="divider"></div>
+  <p class="small">Cordially Invite You</p>
+  <button onclick="openInvitation()">Open Invitation</button>
+ </div>
+</div>
+
+<div id="main">
+
+<!-- زر الموسيقى -->
+<div class="music">
+ <button onclick="toggleMusic()" id="musicBtn">♫</button>
+</div>
+
+<!-- أسماء العروسين والصورة -->
+<section class="names">
+ <div class="small">Together with their families</div>
+ <h1>Nadia</h1>
+ <div class="amp">&</div>
+ <h1>Ali</h1>
+ <div class="divider"></div>
+ <p class="subtitle">ENGAGEMENT INVITATION</p>
+ <p class="script">A new chapter begins...</p>
+
+ <div class="photo-frame">
+  <span class="flower one">🌸</span>
+  <span class="flower two">🌿</span>
+  <span class="flower three">🌿</span>
+  <span class="flower four">🌸</span>
+  <img src="couple.jpg" class="couple-photo" alt="Nadia and Ali">
+ </div>
+</section>
+
+<!-- تفاصيل المناسبة -->
+<section class="info">
+ <h2>ENGAGEMENT INFO</h2>
+ <p class="subtitle">WE JOYFULLY INVITE YOU TO CELEBRATE THE ENGAGEMENT OF</p>
+ <p class="script">Nadia & Ali</p>
+ <div class="divider"></div>
+ <h2>RECEPTION INFO</h2>
+ <p class="subtitle">THE RECEPTION WILL TAKE PLACE AT</p>
+ <div class="time">8:00 PM</div>
+ <div class="date">Saturday | 9 | January</div>
+ <div class="date">2027</div>
+
+ <h2 style="margin-top:40px">COUNTDOWN</h2>
+ <div class="countdown">
+  <div><strong id="days">0</strong><span>DAYS</span></div>
+  <div><strong id="hours">0</strong><span>HOURS</span></div>
+  <div><strong id="minutes">0</strong><span>MINUTES</span></div>
+  <div><strong id="seconds">0</strong><span>SECONDS</span></div>
+ </div>
+
+ <div class="calendar">
+  <div class="month">January 2027</div>
+  <div class="days" id="calendarDays"></div>
+ </div>
+
+ <button onclick="addCalendar()">Add To Calendar</button>
+ <button onclick="confirmAttendance()">Confirm Attendance</button>
+</section>
+
+<!-- المكان -->
+<section class="venue">
+ <h2>ENGAGEMENT VENUE</h2>
+ <p class="venue-name">THE ROYAL HALL</p>
+ <p>القاعة الملكية – الورديان – الإسكندرية</p>
+ <iframe class="map"
+ src="https://www.google.com/maps?q=القاعة%20الملكية%20الورديان%20الإسكندرية&output=embed"
+ loading="lazy"></iframe>
+ <br>
+ <a class="btn" target="_blank"
+ href="https://www.google.com/maps/search/?api=1&query=القاعة+الملكية+الورديان+الإسكندرية">
+  View Location
+ </a>
+</section>
+
+<!-- جدول اليوم -->
+<section class="schedule">
+ <h2>ENGAGEMENT DAY SCHEDULE</h2>
+ <div class="event">
+  <strong>6:00 PM</strong>
+  Welcome & Entrance
+ </div>
+ <div class="event">
+  <strong>7:00 PM</strong>
+  Celebration & Party
+ </div>
+ <div class="event">
+  <strong>12:00 AM</strong>
+  End of Celebration
+ </div>
+</section>
+
+<!-- دفتر التهاني -->
+<section class="guestbook">
+ <h2>GUESTBOOK</h2>
+ <p>Leave your wishes for Nadia & Ali</p>
+ <input id="guestName" placeholder="Enter your name">
+ <br><br>
+ <input id="guestWish" placeholder="Write your wishes">
+ <br>
+ <button onclick="sendWish()">Send Wishes</button>
+ <div id="wishes"></div>
+ <p style="font-size:13px;color:#9b8871">
+  Wishes are saved on this device only.
+ </p>
+</section>
+
+<footer>
+ Made with love for Nadia & Ali ♡
+</footer>
+
+</div>
+
+<script>
+const eventDate = new Date("2027-01-09T20:00:00+02:00");
+
+function openInvitation(){
+ document.getElementById("cover").style.display="none";
+ document.getElementById("main").style.display="block";
+ document.getElementById("song").play().catch(()=>{});
+ window.scrollTo(0,0);
+}
+
+function toggleMusic(){
+ const song=document.getElementById("song");
+ if(song.paused){
+  song.play();
+  document.getElementById("musicBtn").textContent="♫";
+ }else{
+  song.pause();
+  document.getElementById("musicBtn").textContent="♪";
+ }
+}
+
+function updateCountdown(){
+ let diff=eventDate-new Date();
+ if(diff<0) diff=0;
+ document.getElementById("days").textContent=Math.floor(diff/86400000);
+ document.getElementById("hours").textContent=Math.floor(diff/3600000)%24;
+ document.getElementById("minutes").textContent=Math.floor(diff/60000)%60;
+ document.getElementById("seconds").textContent=Math.floor(diff/1000)%60;
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function makeCalendar(){
+ const el=document.getElementById("calendarDays");
+ ["Mo","Tu","We","Th","Fr","Sa","Su"].forEach(d=>{
+  let s=document.createElement("span");
+  s.className="week";s.textContent=d;el.appendChild(s);
+ });
+ [null,null,null,null,1,2,3,...Array.from({length:28},(_,i)=>i+4)]
+ .forEach(day=>{
+  let s=document.createElement("span");
+  if(day===null){s.textContent="";}
+  else{
+   s.textContent=day;
+   if(day===9)s.className="marked";
+  }
+  el.appendChild(s);
+ });
+}
+makeCalendar();
+
+function addCalendar(){
+ const start="20270109T180000Z";
+ const end="20270109T220000Z";
+ const ics=`BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:${start}
+DTEND:${end}
+SUMMARY:Nadia & Ali Engagement
+LOCATION:القاعة الملكية، الورديان، الإسكندرية
+END:VEVENT
+END:VCALENDAR`;
+ const blob=new Blob([ics],{type:"text/calendar"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="Nadia-Ali-Engagement.ics";a.click();
+ URL.revokeObjectURL(url);
+}
+
+function confirmAttendance(){
+ alert("Thank you! We look forward to celebrating with you.");
+}
+
+function sendWish(){
+ const name=document.getElementById("guestName").value.trim();
+ const wish=document.getElementById("guestWish").value.trim();
+ if(!name||!wish){alert("Please enter your name and wishes.");return;}
+ const item=document.createElement("div");
+ item.className="wish";
+ const title=document.createElement("strong");
+ title.textContent=name;
+ const message=document.createElement("p");
+ message.textContent=wish;
+ item.append(title,message);
+ document.getElementById("wishes").prepend(item);
+ document.getElementById("guestName").value="";
+ document.getElementById("guestWish").value="";
+}
+</script>
+
+</body>
+</html>
